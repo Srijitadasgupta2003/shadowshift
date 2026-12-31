@@ -1,0 +1,15 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: serving-api
+  datasource:
+    url: jdbc:postgresql://localhost:5432/shadowshift
+    username: shadowshift
+    password: shadowshift_password
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      pool-name: serving-api-readonly-pool
+      read-only: true
+      maximum-pool-size: 10

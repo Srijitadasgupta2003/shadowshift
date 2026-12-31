@@ -26,7 +26,7 @@
 	<modules>
 		<module>shadowshift-common</module>
 		<module>event-producer</module>
-		<!-- <module>serving-api</module> -->
+		<module>serving-api</module>
 		<!-- <module>pipeline-v1</module> -->
 		<!-- <module>pipeline-v2</module> -->
 		<!-- <module>migration-controller</module> -->
