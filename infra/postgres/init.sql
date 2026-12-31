@@ -1,0 +1,13 @@
+-- Live serving table queried by serving-api (GET /api/users/{id}/spend)
+CREATE TABLE IF NOT EXISTS user_spend_serving (
+    user_id            VARCHAR(64)    PRIMARY KEY,
+    total_spend        NUMERIC(19, 4) NOT NULL DEFAULT 0.0000,
+    order_count        BIGINT         NOT NULL DEFAULT 0,
+    updated_by_version VARCHAR(16)    NOT NULL,
+    last_event_ts      TIMESTAMPTZ    NOT NULL,
+    updated_at         TIMESTAMPTZ    NOT NULL DEFAULT NOW()
+);
+
+-- Supports fast incident-window repair scans (WHERE updated_by_version = 'V2')
+CREATE INDEX IF NOT EXISTS idx_user_spend_serving_version_updated
+    ON user_spend_serving (updated_by_version, updated_at);
