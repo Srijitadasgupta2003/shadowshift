@@ -6,6 +6,8 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.data.redis.core.script.DefaultRedisScript;
 import org.springframework.stereotype.Component;
+import org.springframework.data.redis.core.Cursor;
+import org.springframework.data.redis.core.ScanOptions;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -129,5 +131,29 @@ public class V2RedisStateStore {
     public long getPendingDirtyUserCount() {
         Long size = redisTemplate.opsForSet().size(REDIS_DIRTY_USERS_KEY);
         return size != null ? size : 0L;
+    }
+
+    public boolean hasAnyUserState() {
+        ScanOptions options = ScanOptions.scanOptions()
+                .match(ShadowShiftConstants.REDIS_V2_USER_STATE_PREFIX + "*")
+                .count(25)
+                .build();
+        try (Cursor<String> cursor = redisTemplate.scan(options)) {
+            return cursor.hasNext();
+        }
+    }
+
+    public void rehydrateSnapshot(UserSpendSnapshot snapshot) {
+        long scaledSpend = snapshot.totalSpend()
+                .setScale(MONEY_SCALE, RoundingMode.UNNECESSARY)
+                .movePointRight(MONEY_SCALE)
+                .longValueExact();
+
+        String userKey = ShadowShiftConstants.REDIS_V2_USER_STATE_PREFIX + snapshot.userId();
+        redisTemplate.opsForHash().putAll(userKey, Map.of(
+                "total_spend_scaled", String.valueOf(scaledSpend),
+                "order_count", String.valueOf(snapshot.orderCount()),
+                "last_event_epoch_ms", String.valueOf(snapshot.lastEventTs().toEpochMilli())
+        ));
     }
 }

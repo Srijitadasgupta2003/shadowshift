@@ -27,3 +27,13 @@ CREATE TABLE IF NOT EXISTS v2_shadow_state (
     last_event_ts      TIMESTAMPTZ    NOT NULL,
     updated_at         TIMESTAMPTZ    NOT NULL DEFAULT NOW()
     );
+
+-- Isolated shadow state table maintained continuously by Pipeline V1 (for live rollback)
+CREATE TABLE IF NOT EXISTS v1_shadow_state (
+                                               user_id            VARCHAR(64)    PRIMARY KEY,
+    total_spend        NUMERIC(19, 4) NOT NULL DEFAULT 0.0000,
+    order_count        BIGINT         NOT NULL DEFAULT 0,
+    updated_by_version VARCHAR(16)    NOT NULL DEFAULT 'V1',
+    last_event_ts      TIMESTAMPTZ    NOT NULL,
+    updated_at         TIMESTAMPTZ    NOT NULL DEFAULT NOW()
+    );

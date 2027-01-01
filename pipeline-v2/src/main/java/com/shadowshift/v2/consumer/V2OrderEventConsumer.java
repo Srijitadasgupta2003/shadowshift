@@ -3,8 +3,9 @@ package com.shadowshift.v2.consumer;
 import com.shadowshift.common.constants.ShadowShiftConstants;
 import com.shadowshift.common.event.OrderPlacedEvent;
 import com.shadowshift.v2.chaos.ChaosConfig;
-import com.shadowshift.v2.service.V2BatchFlusher;
+import com.shadowshift.v2.service.V2BatchFlusherService;
 import com.shadowshift.v2.state.V2RedisStateStore;
+import com.shadowshift.v2.service.V2StateBootstrapService;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -21,12 +22,13 @@ import java.util.concurrent.atomic.AtomicLong;
 public class V2OrderEventConsumer {
 
     private static final Logger log = LoggerFactory.getLogger(V2OrderEventConsumer.class);
-    private static final long MAX_BATCH_SLEEP_MS = 20_000L; // Keeps poll loop safely inside max.poll.interval.ms
+    private static final long MAX_BATCH_SLEEP_MS = 20_000L;
 
     private final JsonMapper jsonMapper;
     private final V2RedisStateStore stateStore;
-    private final V2BatchFlusher batchFlusher;
+    private final V2BatchFlusherService batchFlusherService;
     private final ChaosConfig chaosConfig;
+    private final V2StateBootstrapService bootstrapService;
 
     private final AtomicLong processedCount = new AtomicLong(0);
     private final AtomicLong duplicateCount = new AtomicLong(0);
@@ -36,13 +38,15 @@ public class V2OrderEventConsumer {
     public V2OrderEventConsumer(
             JsonMapper jsonMapper,
             V2RedisStateStore stateStore,
-            V2BatchFlusher batchFlusher,
-            ChaosConfig chaosConfig
+            V2BatchFlusherService batchFlusherService,
+            ChaosConfig chaosConfig,
+            V2StateBootstrapService bootstrapService
     ) {
         this.jsonMapper = jsonMapper;
         this.stateStore = stateStore;
-        this.batchFlusher = batchFlusher;
+        this.batchFlusherService = batchFlusherService;
         this.chaosConfig = chaosConfig;
+        this.bootstrapService = bootstrapService;
     }
 
     @KafkaListener(
@@ -53,7 +57,6 @@ public class V2OrderEventConsumer {
         long batchSleepMs = 0L;
         try {
             for (ConsumerRecord<String, String> record : records) {
-                // 1. Optional artificial delay (simulates consumer slowdown / Kafka offset lag)
                 long delayMs = chaosConfig.getArtificialDelayMs();
                 if (delayMs > 0 && batchSleepMs < MAX_BATCH_SLEEP_MS) {
                     long sleepNow = Math.min(delayMs, MAX_BATCH_SLEEP_MS - batchSleepMs);
@@ -62,14 +65,11 @@ public class V2OrderEventConsumer {
                     chaosConfig.recordInjectedDelay(sleepNow);
                 }
 
-                // 2. Optional silent drop (offset still commits -> 0 crashes, 0 lag, silent under-count)
                 if (chaosConfig.shouldDropEvent()) {
                     continue;
                 }
 
                 OrderPlacedEvent event = jsonMapper.readValue(record.value(), OrderPlacedEvent.class);
-
-                // 3. Optional silent double-count (applies 2x spend + 2 orders -> silent over-count)
                 int multiplier = chaosConfig.shouldDoubleCount() ? 2 : 1;
 
                 boolean applied = stateStore.applyEvent(event, multiplier);
@@ -105,12 +105,12 @@ public class V2OrderEventConsumer {
         }
         double rate = windowCount / 5.0;
         ChaosConfig.ChaosState chaos = chaosConfig.getState();
-        log.info("[V2 Metrics] rate={} evt/s | processed={} | duplicates={} | dbFlushes={} | dbRows={} | chaos[dropped={}, doubled={}, delayMs={}]",
+        log.info("[V2 Metrics] activeWriter={} | mirroring={} | rate={} evt/s | processed={} | dbFlushes={} | chaos[dropped={}, doubled={}, delayMs={}]",
+                batchFlusherService.getActiveServingWriter(),
+                batchFlusherService.isMirroringToServing(),
                 String.format("%.1f", rate),
                 processedCount.get(),
-                duplicateCount.get(),
-                batchFlusher.getTotalFlushes(),
-                batchFlusher.getTotalRowsFlushed(),
+                batchFlusherService.getTotalFlushes(),
                 chaos.eventsDropped(),
                 chaos.eventsDoubleCounted(),
                 chaos.artificialDelayMs());
@@ -118,19 +118,23 @@ public class V2OrderEventConsumer {
 
     public V2Status getStatus() {
         long events = processedCount.get();
-        long dbRows = batchFlusher.getTotalRowsFlushed();
+        long dbRows = batchFlusherService.getTotalRowsFlushed();
         double reductionPct = events > 0
                 ? Math.round((1.0 - (dbRows / (double) events)) * 10000.0) / 100.0
                 : 0.0;
 
         return new V2Status(
-                batchFlusher.getTargetTable(),
+                batchFlusherService.getTargetTable(),
+                batchFlusherService.getActiveServingWriter(),
+                batchFlusherService.isMirroringToServing(),
+                bootstrapService.getRehydratedUsersOnBoot(),
                 events,
                 duplicateCount.get(),
                 errorCount.get(),
-                batchFlusher.getTotalFlushes(),
+                batchFlusherService.getTotalFlushes(),
                 dbRows,
-                Math.round(batchFlusher.getAvgFlushMs() * 100.0) / 100.0,
+                batchFlusherService.getServingMirroredRows(),
+                Math.round(batchFlusherService.getAvgFlushMs() * 100.0) / 100.0,
                 stateStore.getPendingDirtyUserCount(),
                 reductionPct
         );
@@ -138,11 +142,15 @@ public class V2OrderEventConsumer {
 
     public record V2Status(
             String targetTable,
+            String activeServingWriter,
+            boolean mirroringToServing,
+            long rehydratedUsersOnBoot,
             long eventsProcessed,
             long duplicatesSkipped,
             long errors,
             long dbFlushes,
             long dbRowsFlushed,
+            long servingMirroredRows,
             double avgDbFlushMs,
             long pendingDirtyUsers,
             double dbWriteReductionPercent

@@ -2,7 +2,10 @@ package com.shadowshift.v1.consumer;
 
 import com.shadowshift.common.constants.ShadowShiftConstants;
 import com.shadowshift.common.event.OrderPlacedEvent;
+import com.shadowshift.common.migration.PipelineVersion;
+import com.shadowshift.v1.service.V1ActiveWriterRouter;
 import com.shadowshift.v1.service.V1SpendProcessingService;
+import com.shadowshift.v1.service.V1SpendProcessingService.ProcessOutcome;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -21,16 +24,23 @@ public class V1OrderEventConsumer {
 
     private final JsonMapper jsonMapper;
     private final V1SpendProcessingService processingService;
+    private final V1ActiveWriterRouter writerRouter;
 
     private final AtomicLong processedCount = new AtomicLong(0);
+    private final AtomicLong servingMirroredCount = new AtomicLong(0);
     private final AtomicLong duplicateCount = new AtomicLong(0);
     private final AtomicLong errorCount = new AtomicLong(0);
     private final AtomicLong totalDbWriteNanos = new AtomicLong(0);
     private final AtomicLong processedSinceLastLog = new AtomicLong(0);
 
-    public V1OrderEventConsumer(JsonMapper jsonMapper, V1SpendProcessingService processingService) {
+    public V1OrderEventConsumer(
+            JsonMapper jsonMapper,
+            V1SpendProcessingService processingService,
+            V1ActiveWriterRouter writerRouter
+    ) {
         this.jsonMapper = jsonMapper;
         this.processingService = processingService;
+        this.writerRouter = writerRouter;
     }
 
     @KafkaListener(
@@ -42,18 +52,20 @@ public class V1OrderEventConsumer {
             OrderPlacedEvent event = jsonMapper.readValue(record.value(), OrderPlacedEvent.class);
 
             long startNanos = System.nanoTime();
-            boolean applied = processingService.processEvent(event);
+            ProcessOutcome outcome = processingService.processEvent(event);
             long elapsedNanos = System.nanoTime() - startNanos;
 
-            // Commit Kafka offset only AFTER the Postgres transaction commits
             ack.acknowledge();
 
-            if (applied) {
+            if (outcome == ProcessOutcome.DUPLICATE) {
+                duplicateCount.incrementAndGet();
+            } else {
                 processedCount.incrementAndGet();
                 processedSinceLastLog.incrementAndGet();
                 totalDbWriteNanos.addAndGet(elapsedNanos);
-            } else {
-                duplicateCount.incrementAndGet();
+                if (outcome == ProcessOutcome.APPLIED_AND_MIRRORED) {
+                    servingMirroredCount.incrementAndGet();
+                }
             }
         } catch (Exception ex) {
             errorCount.incrementAndGet();
@@ -70,11 +82,13 @@ public class V1OrderEventConsumer {
             return;
         }
         double rate = windowCount / 5.0;
-        log.info("[V1 Metrics] rate={} evt/s | processed={} | duplicates={} | errors={} | avgDbWriteMs={}",
+        String activeWriter = writerRouter.getActiveWriter();
+        log.info("[V1 Metrics] activeWriter={} | rate={} evt/s | shadowWrites={} | servingMirrors={} | duplicates={} | avgDbWriteMs={}",
+                activeWriter,
                 String.format("%.1f", rate),
                 processedCount.get(),
+                servingMirroredCount.get(),
                 duplicateCount.get(),
-                errorCount.get(),
                 String.format("%.2f", getAvgDbWriteMs()));
     }
 
@@ -87,8 +101,12 @@ public class V1OrderEventConsumer {
     }
 
     public V1Status getStatus() {
+        String activeWriter = writerRouter.getActiveWriter();
         return new V1Status(
+                activeWriter,
+                PipelineVersion.V1.name().equals(activeWriter),
                 processedCount.get(),
+                servingMirroredCount.get(),
                 duplicateCount.get(),
                 errorCount.get(),
                 Math.round(getAvgDbWriteMs() * 100.0) / 100.0
@@ -96,7 +114,10 @@ public class V1OrderEventConsumer {
     }
 
     public record V1Status(
+            String activeServingWriter,
+            boolean mirroringToServing,
             long eventsProcessed,
+            long servingMirrorsWritten,
             long duplicatesSkipped,
             long errors,
             double avgDbWriteMs
