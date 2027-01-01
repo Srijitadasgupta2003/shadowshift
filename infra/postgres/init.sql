@@ -11,3 +11,9 @@ CREATE TABLE IF NOT EXISTS user_spend_serving (
 -- Supports fast incident-window repair scans (WHERE updated_by_version = 'V2')
 CREATE INDEX IF NOT EXISTS idx_user_spend_serving_version_updated
     ON user_spend_serving (updated_by_version, updated_at);
+
+-- Idempotency ledger for Pipeline V1 to maintain idempotency
+CREATE TABLE IF NOT EXISTS v1_processed_events (
+                                                   event_id     VARCHAR(64) PRIMARY KEY,
+    processed_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
