@@ -1,0 +1,43 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: pipeline-v2
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:shadowshift}
+    username: ${DB_USERNAME:shadowshift}
+    password: ${DB_PASSWORD:shadowshift_password}
+    hikari:
+      pool-name: pipeline-v2-pool
+      maximum-pool-size: 6
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: group-v2
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      max-poll-records: 200
+    listener:
+      type: batch
+      ack-mode: manual_immediate
+      concurrency: 3
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+shadowshift:
+  v2:
+    target-table: ${V2_TARGET_TABLE:v2_shadow_state}
+    flush-interval-ms: ${V2_FLUSH_INTERVAL_MS:1000}
+    flush-batch-size: ${V2_FLUSH_BATCH_SIZE:200}
+    dedup-ttl-seconds: ${V2_DEDUP_TTL_SECONDS:86400}
