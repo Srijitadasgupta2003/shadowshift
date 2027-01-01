@@ -29,7 +29,7 @@
 		<module>serving-api</module>
 		<module>pipeline-v1</module>
 		<module>pipeline-v2</module>
-		<!-- <module>migration-controller</module> -->
+		<module>migration-controller</module>
 	</modules>
 
 	<dependencyManagement>

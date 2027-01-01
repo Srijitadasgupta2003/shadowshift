@@ -1,0 +1,32 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: migration-migrationController
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:shadowshift}
+    username: ${DB_USERNAME:shadowshift}
+    password: ${DB_PASSWORD:shadowshift_password}
+    hikari:
+      pool-name: migration-migrationController-pool
+      maximum-pool-size: 8
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+shadowshift:
+  lag:
+    poll-interval-ms: ${LAG_POLL_INTERVAL_MS:2000}
+    caught-up-total-threshold: ${LAG_CAUGHT_UP_TOTAL_THRESHOLD:30}
+    caught-up-max-partition-threshold: ${LAG_CAUGHT_UP_MAX_PARTITION_THRESHOLD:15}
+    admin-timeout-seconds: ${LAG_ADMIN_TIMEOUT_SECONDS:5}
