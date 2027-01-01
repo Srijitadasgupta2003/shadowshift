@@ -37,3 +37,22 @@ CREATE TABLE IF NOT EXISTS v1_shadow_state (
     last_event_ts      TIMESTAMPTZ    NOT NULL,
     updated_at         TIMESTAMPTZ    NOT NULL DEFAULT NOW()
     );
+
+-- Rolling parity validation audit trail and incident detection
+CREATE TABLE IF NOT EXISTS parity_audit_log (
+                                                audit_id          BIGSERIAL      PRIMARY KEY,
+                                                checked_at        TIMESTAMPTZ    NOT NULL DEFAULT NOW(),
+    status            VARCHAR(32)    NOT NULL,
+    v2_readiness      VARCHAR(32)    NOT NULL,
+    v1_total_lag      BIGINT         NOT NULL DEFAULT 0,
+    v2_total_lag      BIGINT         NOT NULL DEFAULT 0,
+    users_compared    INT            NOT NULL DEFAULT 0,
+    mismatched_users  INT            NOT NULL DEFAULT 0,
+    mismatch_rate     DOUBLE PRECISION NOT NULL DEFAULT 0.0,
+    max_drift         NUMERIC(19, 4) NOT NULL DEFAULT 0.0000,
+    total_spend_drift NUMERIC(19, 4) NOT NULL DEFAULT 0.0000,
+    details           TEXT
+    );
+
+CREATE INDEX IF NOT EXISTS idx_parity_audit_log_checked_at
+    ON parity_audit_log (checked_at DESC);

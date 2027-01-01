@@ -30,3 +30,9 @@ shadowshift:
     caught-up-total-threshold: ${LAG_CAUGHT_UP_TOTAL_THRESHOLD:30}
     caught-up-max-partition-threshold: ${LAG_CAUGHT_UP_MAX_PARTITION_THRESHOLD:15}
     admin-timeout-seconds: ${LAG_ADMIN_TIMEOUT_SECONDS:5}
+  parity:
+    check-interval-ms: ${PARITY_CHECK_INTERVAL_MS:3000}
+    max-allowed-mismatch-rate: ${PARITY_MAX_ALLOWED_MISMATCH_RATE:0.0}
+    max-allowed-drift: ${PARITY_MAX_ALLOWED_DRIFT:0.0000}
+    settled-grace-seconds: ${PARITY_SETTLED_GRACE_SECONDS:3}
+    stale-v2-threshold-seconds: ${PARITY_STALE_V2_THRESHOLD_SECONDS:4}
