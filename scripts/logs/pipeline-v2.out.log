@@ -1,0 +1,488 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.1)
+
+2027-01-01T22:25:23.181+05:30  INFO 10232 --- [pipeline-v2] [           main] c.shadowshift.v2.PipelineV2Application   : Starting PipelineV2Application v0.1.0-SNAPSHOT using Java 24.0.1 with PID 10232 (D:\projects\shadowshift\pipeline-v2\target\pipeline-v2-0.1.0-SNAPSHOT.jar started by SRIJITA in D:\projects\shadowshift)
+2027-01-01T22:25:23.184+05:30  INFO 10232 --- [pipeline-v2] [           main] c.shadowshift.v2.PipelineV2Application   : No active profile set, falling back to 1 default profile: "default"
+2027-01-01T22:25:24.004+05:30  INFO 10232 --- [pipeline-v2] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2027-01-01T22:25:24.008+05:30  INFO 10232 --- [pipeline-v2] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2027-01-01T22:25:24.035+05:30  INFO 10232 --- [pipeline-v2] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 10 ms. Found 0 Redis repository interfaces.
+2027-01-01T22:25:25.028+05:30  INFO 10232 --- [pipeline-v2] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8084 (http)
+2027-01-01T22:25:25.056+05:30  INFO 10232 --- [pipeline-v2] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2027-01-01T22:25:25.058+05:30  INFO 10232 --- [pipeline-v2] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.30]
+2027-01-01T22:25:25.116+05:30  INFO 10232 --- [pipeline-v2] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1886 ms
+2027-01-01T22:25:26.169+05:30  INFO 10232 --- [pipeline-v2] [           main] c.shadowshift.v2.service.V2BatchFlusher  : V2BatchFlusher initialized (targetTable=user_spend_serving, flushBatchSize=200)
+2027-01-01T22:25:26.918+05:30  INFO 10232 --- [pipeline-v2] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2027-01-01T22:25:27.053+05:30  INFO 10232 --- [pipeline-v2] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8084 (http) with context path '/'
+2027-01-01T22:25:27.101+05:30  INFO 10232 --- [pipeline-v2] [           main] o.a.kafka.common.config.AbstractConfig   : ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.offset.reset = earliest
+	bootstrap.resolve.timeout.ms = 0
+	bootstrap.servers = [localhost:9092]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-group-v2-1
+	client.rack = 
+	config.providers = []
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = false
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = group-v2
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 200
+	metadata.cluster.check.enable = true
+	metadata.max.age.ms = 300000
+	metadata.recovery.rebootstrap.trigger.ms = 300000
+	metadata.recovery.strategy = rebootstrap
+	metric.reporters = [org.apache.kafka.common.metrics.JmxReporter]
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.allow.unverified.audience = false
+	sasl.oauthbearer.allow.unverified.issuer = false
+	sasl.oauthbearer.assertion.algorithm = RS256
+	sasl.oauthbearer.assertion.claim.aud = null
+	sasl.oauthbearer.assertion.claim.exp.seconds = 300
+	sasl.oauthbearer.assertion.claim.iss = null
+	sasl.oauthbearer.assertion.claim.jti.include = false
+	sasl.oauthbearer.assertion.claim.nbf.seconds = 60
+	sasl.oauthbearer.assertion.claim.sub = null
+	sasl.oauthbearer.assertion.file = null
+	sasl.oauthbearer.assertion.private.key.file = null
+	sasl.oauthbearer.assertion.private.key.passphrase = null
+	sasl.oauthbearer.assertion.template.file = null
+	sasl.oauthbearer.client.credentials.client.id = null
+	sasl.oauthbearer.client.credentials.client.secret = null
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = []
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.jwt.retriever.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtRetriever
+	sasl.oauthbearer.jwt.validator.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtValidator
+	sasl.oauthbearer.scope = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	share.acknowledgement.mode = implicit
+	share.acquire.mode = BATCH_OPTIMIZED
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = []
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+
+2027-01-01T22:25:27.129+05:30  INFO 10232 --- [pipeline-v2] [           main] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+2027-01-01T22:25:27.261+05:30  INFO 10232 --- [pipeline-v2] [           main] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=consumer-group-v2-1, groupId=group-v2] 
+****************************************************************
+* The consumer rebalance protocol (KIP-848) is production-ready!
+* Set the consumer configuration group.protocol=consumer to try it out.
+* See https://kafka.apache.org/documentation/#consumer_rebalance_protocol
+****************************************************************
+2027-01-01T22:25:27.288+05:30  INFO 10232 --- [pipeline-v2] [           main] o.a.k.c.utils.internals.AppInfoParser    : Kafka version: 4.4.0
+2027-01-01T22:25:27.289+05:30  INFO 10232 --- [pipeline-v2] [           main] o.a.k.c.utils.internals.AppInfoParser    : Kafka commitId: 1156b2752aaa28ea
+2027-01-01T22:25:27.290+05:30  INFO 10232 --- [pipeline-v2] [           main] o.a.k.c.utils.internals.AppInfoParser    : Kafka startTimeMs: 1798822527287
+2027-01-01T22:25:27.304+05:30  INFO 10232 --- [pipeline-v2] [           main] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=consumer-group-v2-1, groupId=group-v2] Subscribed to topic(s): order-events
+2027-01-01T22:25:27.310+05:30  INFO 10232 --- [pipeline-v2] [nio-8084-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2027-01-01T22:25:27.311+05:30  INFO 10232 --- [pipeline-v2] [nio-8084-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2027-01-01T22:25:27.312+05:30  INFO 10232 --- [pipeline-v2] [           main] o.a.kafka.common.config.AbstractConfig   : ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.offset.reset = earliest
+	bootstrap.resolve.timeout.ms = 0
+	bootstrap.servers = [localhost:9092]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-group-v2-2
+	client.rack = 
+	config.providers = []
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = false
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = group-v2
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 200
+	metadata.cluster.check.enable = true
+	metadata.max.age.ms = 300000
+	metadata.recovery.rebootstrap.trigger.ms = 300000
+	metadata.recovery.strategy = rebootstrap
+	metric.reporters = [org.apache.kafka.common.metrics.JmxReporter]
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.allow.unverified.audience = false
+	sasl.oauthbearer.allow.unverified.issuer = false
+	sasl.oauthbearer.assertion.algorithm = RS256
+	sasl.oauthbearer.assertion.claim.aud = null
+	sasl.oauthbearer.assertion.claim.exp.seconds = 300
+	sasl.oauthbearer.assertion.claim.iss = null
+	sasl.oauthbearer.assertion.claim.jti.include = false
+	sasl.oauthbearer.assertion.claim.nbf.seconds = 60
+	sasl.oauthbearer.assertion.claim.sub = null
+	sasl.oauthbearer.assertion.file = null
+	sasl.oauthbearer.assertion.private.key.file = null
+	sasl.oauthbearer.assertion.private.key.passphrase = null
+	sasl.oauthbearer.assertion.template.file = null
+	sasl.oauthbearer.client.credentials.client.id = null
+	sasl.oauthbearer.client.credentials.client.secret = null
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = []
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.jwt.retriever.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtRetriever
+	sasl.oauthbearer.jwt.validator.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtValidator
+	sasl.oauthbearer.scope = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	share.acknowledgement.mode = implicit
+	share.acquire.mode = BATCH_OPTIMIZED
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = []
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+
+2027-01-01T22:25:27.314+05:30  INFO 10232 --- [pipeline-v2] [           main] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+2027-01-01T22:25:27.312+05:30  INFO 10232 --- [pipeline-v2] [nio-8084-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2027-01-01T22:25:27.322+05:30  INFO 10232 --- [pipeline-v2] [           main] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=consumer-group-v2-2, groupId=group-v2] 
+****************************************************************
+* The consumer rebalance protocol (KIP-848) is production-ready!
+* Set the consumer configuration group.protocol=consumer to try it out.
+* See https://kafka.apache.org/documentation/#consumer_rebalance_protocol
+****************************************************************
+2027-01-01T22:25:27.324+05:30  INFO 10232 --- [pipeline-v2] [           main] o.a.k.c.utils.internals.AppInfoParser    : Kafka version: 4.4.0
+2027-01-01T22:25:27.324+05:30  INFO 10232 --- [pipeline-v2] [           main] o.a.k.c.utils.internals.AppInfoParser    : Kafka commitId: 1156b2752aaa28ea
+2027-01-01T22:25:27.325+05:30  INFO 10232 --- [pipeline-v2] [           main] o.a.k.c.utils.internals.AppInfoParser    : Kafka startTimeMs: 1798822527324
+2027-01-01T22:25:27.333+05:30  INFO 10232 --- [pipeline-v2] [           main] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=consumer-group-v2-2, groupId=group-v2] Subscribed to topic(s): order-events
+2027-01-01T22:25:27.336+05:30  INFO 10232 --- [pipeline-v2] [           main] o.a.kafka.common.config.AbstractConfig   : ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.offset.reset = earliest
+	bootstrap.resolve.timeout.ms = 0
+	bootstrap.servers = [localhost:9092]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-group-v2-3
+	client.rack = 
+	config.providers = []
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = false
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = group-v2
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 200
+	metadata.cluster.check.enable = true
+	metadata.max.age.ms = 300000
+	metadata.recovery.rebootstrap.trigger.ms = 300000
+	metadata.recovery.strategy = rebootstrap
+	metric.reporters = [org.apache.kafka.common.metrics.JmxReporter]
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.allow.unverified.audience = false
+	sasl.oauthbearer.allow.unverified.issuer = false
+	sasl.oauthbearer.assertion.algorithm = RS256
+	sasl.oauthbearer.assertion.claim.aud = null
+	sasl.oauthbearer.assertion.claim.exp.seconds = 300
+	sasl.oauthbearer.assertion.claim.iss = null
+	sasl.oauthbearer.assertion.claim.jti.include = false
+	sasl.oauthbearer.assertion.claim.nbf.seconds = 60
+	sasl.oauthbearer.assertion.claim.sub = null
+	sasl.oauthbearer.assertion.file = null
+	sasl.oauthbearer.assertion.private.key.file = null
+	sasl.oauthbearer.assertion.private.key.passphrase = null
+	sasl.oauthbearer.assertion.template.file = null
+	sasl.oauthbearer.client.credentials.client.id = null
+	sasl.oauthbearer.client.credentials.client.secret = null
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = []
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.jwt.retriever.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtRetriever
+	sasl.oauthbearer.jwt.validator.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtValidator
+	sasl.oauthbearer.scope = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	share.acknowledgement.mode = implicit
+	share.acquire.mode = BATCH_OPTIMIZED
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = []
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+
+2027-01-01T22:25:27.337+05:30  INFO 10232 --- [pipeline-v2] [           main] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+2027-01-01T22:25:27.343+05:30  INFO 10232 --- [pipeline-v2] [           main] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=consumer-group-v2-3, groupId=group-v2] 
+****************************************************************
+* The consumer rebalance protocol (KIP-848) is production-ready!
+* Set the consumer configuration group.protocol=consumer to try it out.
+* See https://kafka.apache.org/documentation/#consumer_rebalance_protocol
+****************************************************************
+2027-01-01T22:25:27.349+05:30  INFO 10232 --- [pipeline-v2] [           main] o.a.k.c.utils.internals.AppInfoParser    : Kafka version: 4.4.0
+2027-01-01T22:25:27.349+05:30  INFO 10232 --- [pipeline-v2] [           main] o.a.k.c.utils.internals.AppInfoParser    : Kafka commitId: 1156b2752aaa28ea
+2027-01-01T22:25:27.349+05:30  INFO 10232 --- [pipeline-v2] [           main] o.a.k.c.utils.internals.AppInfoParser    : Kafka startTimeMs: 1798822527349
+2027-01-01T22:25:27.356+05:30  INFO 10232 --- [pipeline-v2] [           main] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=consumer-group-v2-3, groupId=group-v2] Subscribed to topic(s): order-events
+2027-01-01T22:25:27.401+05:30  INFO 10232 --- [pipeline-v2] [           main] c.shadowshift.v2.PipelineV2Application   : Started PipelineV2Application in 4.68 seconds (process running for 5.1)
+2027-01-01T22:25:27.465+05:30  INFO 10232 --- [pipeline-v2] [nio-8084-exec-1] com.zaxxer.hikari.HikariDataSource       : pipeline-v2-pool - Starting...
+2027-01-01T22:25:27.833+05:30  INFO 10232 --- [pipeline-v2] [nio-8084-exec-1] com.zaxxer.hikari.pool.HikariPool        : pipeline-v2-pool - Added connection org.postgresql.jdbc.PgConnection@4bfba6b1
+2027-01-01T22:25:27.847+05:30  INFO 10232 --- [pipeline-v2] [nio-8084-exec-1] com.zaxxer.hikari.HikariDataSource       : pipeline-v2-pool - Start completed.
+2027-01-01T22:25:28.308+05:30  INFO 10232 --- [pipeline-v2] [ntainer#0-1-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-group-v2-2, groupId=group-v2] Cluster ID: ShadowShiftClusterId01
+2027-01-01T22:25:28.308+05:30  INFO 10232 --- [pipeline-v2] [ntainer#0-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-group-v2-1, groupId=group-v2] Cluster ID: ShadowShiftClusterId01
+2027-01-01T22:25:28.308+05:30  INFO 10232 --- [pipeline-v2] [ntainer#0-2-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-group-v2-3, groupId=group-v2] Cluster ID: ShadowShiftClusterId01
+2027-01-01T22:25:28.312+05:30  INFO 10232 --- [pipeline-v2] [ntainer#0-1-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-group-v2-2, groupId=group-v2] Discovered group coordinator localhost:9092 (id: +1 rack: null isFenced: false)
+2027-01-01T22:25:28.312+05:30  INFO 10232 --- [pipeline-v2] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-group-v2-1, groupId=group-v2] Discovered group coordinator localhost:9092 (id: +1 rack: null isFenced: false)
+2027-01-01T22:25:28.312+05:30  INFO 10232 --- [pipeline-v2] [ntainer#0-2-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-group-v2-3, groupId=group-v2] Discovered group coordinator localhost:9092 (id: +1 rack: null isFenced: false)
+2027-01-01T22:25:28.314+05:30  INFO 10232 --- [pipeline-v2] [ntainer#0-2-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-group-v2-3, groupId=group-v2] (Re-)joining group
+2027-01-01T22:25:28.314+05:30  INFO 10232 --- [pipeline-v2] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-group-v2-1, groupId=group-v2] (Re-)joining group
+2027-01-01T22:25:28.314+05:30  INFO 10232 --- [pipeline-v2] [ntainer#0-1-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-group-v2-2, groupId=group-v2] (Re-)joining group
+2027-01-01T22:25:28.330+05:30  INFO 10232 --- [pipeline-v2] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-group-v2-1, groupId=group-v2] Request joining group due to: need to re-join with the given member-id: consumer-group-v2-1-5b467b38-f3b9-4cbe-bdd0-ddf228ede6d5
+2027-01-01T22:25:28.330+05:30  INFO 10232 --- [pipeline-v2] [ntainer#0-1-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-group-v2-2, groupId=group-v2] Request joining group due to: need to re-join with the given member-id: consumer-group-v2-2-e7d1caac-765a-45b7-903c-3181ffd91aec
+2027-01-01T22:25:28.330+05:30  INFO 10232 --- [pipeline-v2] [ntainer#0-2-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-group-v2-3, groupId=group-v2] Request joining group due to: need to re-join with the given member-id: consumer-group-v2-3-aed4a88c-885a-4649-8404-1870bc681c38
+2027-01-01T22:25:28.331+05:30  INFO 10232 --- [pipeline-v2] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-group-v2-1, groupId=group-v2] (Re-)joining group
+2027-01-01T22:25:28.331+05:30  INFO 10232 --- [pipeline-v2] [ntainer#0-1-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-group-v2-2, groupId=group-v2] (Re-)joining group
+2027-01-01T22:25:28.331+05:30  INFO 10232 --- [pipeline-v2] [ntainer#0-2-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-group-v2-3, groupId=group-v2] (Re-)joining group
+2027-01-01T22:25:28.335+05:30  INFO 10232 --- [pipeline-v2] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-group-v2-1, groupId=group-v2] Successfully joined group with generation Generation{generationId=1, memberId='consumer-group-v2-1-5b467b38-f3b9-4cbe-bdd0-ddf228ede6d5', protocol='range'}
+2027-01-01T22:25:28.335+05:30  INFO 10232 --- [pipeline-v2] [ntainer#0-1-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-group-v2-2, groupId=group-v2] Successfully joined group with generation Generation{generationId=1, memberId='consumer-group-v2-2-e7d1caac-765a-45b7-903c-3181ffd91aec', protocol='range'}
+2027-01-01T22:25:28.335+05:30  INFO 10232 --- [pipeline-v2] [ntainer#0-2-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-group-v2-3, groupId=group-v2] Successfully joined group with generation Generation{generationId=1, memberId='consumer-group-v2-3-aed4a88c-885a-4649-8404-1870bc681c38', protocol='range'}
+2027-01-01T22:25:28.342+05:30  INFO 10232 --- [pipeline-v2] [ntainer#0-1-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-group-v2-2, groupId=group-v2] Finished assignment for group at generation 1: {consumer-group-v2-1-5b467b38-f3b9-4cbe-bdd0-ddf228ede6d5=Assignment(partitions=[order-events-0, order-events-1]), consumer-group-v2-3-aed4a88c-885a-4649-8404-1870bc681c38=Assignment(partitions=[order-events-4, order-events-5]), consumer-group-v2-2-e7d1caac-765a-45b7-903c-3181ffd91aec=Assignment(partitions=[order-events-2, order-events-3])}
+2027-01-01T22:25:28.347+05:30  INFO 10232 --- [pipeline-v2] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-group-v2-1, groupId=group-v2] Successfully synced group in generation Generation{generationId=1, memberId='consumer-group-v2-1-5b467b38-f3b9-4cbe-bdd0-ddf228ede6d5', protocol='range'}
+2027-01-01T22:25:28.347+05:30  INFO 10232 --- [pipeline-v2] [ntainer#0-2-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-group-v2-3, groupId=group-v2] Successfully synced group in generation Generation{generationId=1, memberId='consumer-group-v2-3-aed4a88c-885a-4649-8404-1870bc681c38', protocol='range'}
+2027-01-01T22:25:28.347+05:30  INFO 10232 --- [pipeline-v2] [ntainer#0-1-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-group-v2-2, groupId=group-v2] Successfully synced group in generation Generation{generationId=1, memberId='consumer-group-v2-2-e7d1caac-765a-45b7-903c-3181ffd91aec', protocol='range'}
+2027-01-01T22:25:28.347+05:30  INFO 10232 --- [pipeline-v2] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-group-v2-1, groupId=group-v2] Notifying assignor about the new Assignment(partitions=[order-events-0, order-events-1])
+2027-01-01T22:25:28.347+05:30  INFO 10232 --- [pipeline-v2] [ntainer#0-2-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-group-v2-3, groupId=group-v2] Notifying assignor about the new Assignment(partitions=[order-events-4, order-events-5])
+2027-01-01T22:25:28.347+05:30  INFO 10232 --- [pipeline-v2] [ntainer#0-1-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-group-v2-2, groupId=group-v2] Notifying assignor about the new Assignment(partitions=[order-events-2, order-events-3])
+2027-01-01T22:25:28.349+05:30  INFO 10232 --- [pipeline-v2] [ntainer#0-0-C-1] k.c.c.i.ConsumerRebalanceListenerInvoker : [Consumer clientId=consumer-group-v2-1, groupId=group-v2] Adding newly assigned partitions: [order-events-0, order-events-1]
+2027-01-01T22:25:28.349+05:30  INFO 10232 --- [pipeline-v2] [ntainer#0-2-C-1] k.c.c.i.ConsumerRebalanceListenerInvoker : [Consumer clientId=consumer-group-v2-3, groupId=group-v2] Adding newly assigned partitions: [order-events-4, order-events-5]
+2027-01-01T22:25:28.349+05:30  INFO 10232 --- [pipeline-v2] [ntainer#0-1-C-1] k.c.c.i.ConsumerRebalanceListenerInvoker : [Consumer clientId=consumer-group-v2-2, groupId=group-v2] Adding newly assigned partitions: [order-events-2, order-events-3]
+2027-01-01T22:25:28.358+05:30  INFO 10232 --- [pipeline-v2] [ntainer#0-1-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-group-v2-2, groupId=group-v2] Found no committed offset for partition order-events-3
+2027-01-01T22:25:28.358+05:30  INFO 10232 --- [pipeline-v2] [ntainer#0-2-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-group-v2-3, groupId=group-v2] Found no committed offset for partition order-events-5
+2027-01-01T22:25:28.358+05:30  INFO 10232 --- [pipeline-v2] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-group-v2-1, groupId=group-v2] Found no committed offset for partition order-events-1
+2027-01-01T22:25:28.358+05:30  INFO 10232 --- [pipeline-v2] [ntainer#0-1-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-group-v2-2, groupId=group-v2] Found no committed offset for partition order-events-2
+2027-01-01T22:25:28.358+05:30  INFO 10232 --- [pipeline-v2] [ntainer#0-2-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-group-v2-3, groupId=group-v2] Found no committed offset for partition order-events-4
+2027-01-01T22:25:28.359+05:30  INFO 10232 --- [pipeline-v2] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-group-v2-1, groupId=group-v2] Found no committed offset for partition order-events-0
+2027-01-01T22:25:28.378+05:30  INFO 10232 --- [pipeline-v2] [ntainer#0-1-C-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=consumer-group-v2-2, groupId=group-v2] Resetting offset for partition order-events-3 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:9092 (id: 1 rack: null isFenced: false)], epoch=0}}.
+2027-01-01T22:25:28.378+05:30  INFO 10232 --- [pipeline-v2] [ntainer#0-2-C-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=consumer-group-v2-3, groupId=group-v2] Resetting offset for partition order-events-5 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:9092 (id: 1 rack: null isFenced: false)], epoch=0}}.
+2027-01-01T22:25:28.378+05:30  INFO 10232 --- [pipeline-v2] [ntainer#0-0-C-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=consumer-group-v2-1, groupId=group-v2] Resetting offset for partition order-events-1 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:9092 (id: 1 rack: null isFenced: false)], epoch=0}}.
+2027-01-01T22:25:28.380+05:30  INFO 10232 --- [pipeline-v2] [ntainer#0-2-C-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=consumer-group-v2-3, groupId=group-v2] Resetting offset for partition order-events-4 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:9092 (id: 1 rack: null isFenced: false)], epoch=0}}.
+2027-01-01T22:25:28.380+05:30  INFO 10232 --- [pipeline-v2] [ntainer#0-0-C-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=consumer-group-v2-1, groupId=group-v2] Resetting offset for partition order-events-0 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:9092 (id: 1 rack: null isFenced: false)], epoch=0}}.
+2027-01-01T22:25:28.380+05:30  INFO 10232 --- [pipeline-v2] [ntainer#0-1-C-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=consumer-group-v2-2, groupId=group-v2] Resetting offset for partition order-events-2 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:9092 (id: 1 rack: null isFenced: false)], epoch=0}}.
+2027-01-01T22:25:28.381+05:30  INFO 10232 --- [pipeline-v2] [ntainer#0-0-C-1] o.s.k.l.KafkaMessageListenerContainer    : group-v2: partitions assigned: [order-events-0, order-events-1]
+2027-01-01T22:25:28.381+05:30  INFO 10232 --- [pipeline-v2] [ntainer#0-2-C-1] o.s.k.l.KafkaMessageListenerContainer    : group-v2: partitions assigned: [order-events-4, order-events-5]
+2027-01-01T22:25:28.381+05:30  INFO 10232 --- [pipeline-v2] [ntainer#0-1-C-1] o.s.k.l.KafkaMessageListenerContainer    : group-v2: partitions assigned: [order-events-2, order-events-3]
+2027-01-01T22:25:28.423+05:30  WARN 10232 --- [pipeline-v2] [nio-8084-exec-2] com.shadowshift.v2.chaos.ChaosConfig     : [V2 CHAOS UPDATED] dropEventsRate=0.0 | doubleCountRate=0.25 | artificialDelayMs=0
+2027-01-01T22:25:29.410+05:30  INFO 10232 --- [pipeline-v2] [   scheduling-1] c.shadowshift.v2.service.V2BatchFlusher  : [V2 Flush] table=user_spend_serving | batchRows=100 | flushMs=37.94 | totalFlushes=1 | totalRowsFlushed=100
+2027-01-01T22:25:30.483+05:30  INFO 10232 --- [pipeline-v2] [   scheduling-1] c.shadowshift.v2.service.V2BatchFlusher  : [V2 Flush] table=user_spend_serving | batchRows=50 | flushMs=11.00 | totalFlushes=2 | totalRowsFlushed=150
+2027-01-01T22:25:31.530+05:30  INFO 10232 --- [pipeline-v2] [   scheduling-1] c.shadowshift.v2.service.V2BatchFlusher  : [V2 Flush] table=user_spend_serving | batchRows=44 | flushMs=8.78 | totalFlushes=3 | totalRowsFlushed=194
+2027-01-01T22:25:32.396+05:30  INFO 10232 --- [pipeline-v2] [   scheduling-1] c.s.v2.consumer.V2OrderEventConsumer     : [V2 Metrics] rate=310.8 evt/s | processed=1554 | duplicates=0 | dbFlushes=3 | dbRows=194 | chaos[dropped=0, doubled=372, delayMs=0]
+2027-01-01T22:25:32.611+05:30  INFO 10232 --- [pipeline-v2] [   scheduling-1] c.shadowshift.v2.service.V2BatchFlusher  : [V2 Flush] table=user_spend_serving | batchRows=46 | flushMs=12.00 | totalFlushes=4 | totalRowsFlushed=240
+2027-01-01T22:25:33.679+05:30  INFO 10232 --- [pipeline-v2] [   scheduling-1] c.shadowshift.v2.service.V2BatchFlusher  : [V2 Flush] table=user_spend_serving | batchRows=53 | flushMs=10.58 | totalFlushes=5 | totalRowsFlushed=293
+2027-01-01T22:25:34.726+05:30  INFO 10232 --- [pipeline-v2] [   scheduling-1] c.shadowshift.v2.service.V2BatchFlusher  : [V2 Flush] table=user_spend_serving | batchRows=48 | flushMs=9.15 | totalFlushes=6 | totalRowsFlushed=341
+2027-01-01T22:25:35.781+05:30  INFO 10232 --- [pipeline-v2] [   scheduling-1] c.shadowshift.v2.service.V2BatchFlusher  : [V2 Flush] table=user_spend_serving | batchRows=40 | flushMs=7.00 | totalFlushes=7 | totalRowsFlushed=381
+2027-01-01T22:25:36.836+05:30  INFO 10232 --- [pipeline-v2] [   scheduling-1] c.shadowshift.v2.service.V2BatchFlusher  : [V2 Flush] table=user_spend_serving | batchRows=49 | flushMs=8.34 | totalFlushes=8 | totalRowsFlushed=430
+2027-01-01T22:25:37.397+05:30  INFO 10232 --- [pipeline-v2] [   scheduling-1] c.s.v2.consumer.V2OrderEventConsumer     : [V2 Metrics] rate=60.0 evt/s | processed=1854 | duplicates=0 | dbFlushes=8 | dbRows=430 | chaos[dropped=0, doubled=439, delayMs=0]
+2027-01-01T22:25:37.896+05:30  INFO 10232 --- [pipeline-v2] [   scheduling-1] c.shadowshift.v2.service.V2BatchFlusher  : [V2 Flush] table=user_spend_serving | batchRows=42 | flushMs=11.21 | totalFlushes=9 | totalRowsFlushed=472
+2027-01-01T22:25:38.969+05:30  INFO 10232 --- [pipeline-v2] [   scheduling-1] c.shadowshift.v2.service.V2BatchFlusher  : [V2 Flush] table=user_spend_serving | batchRows=52 | flushMs=11.54 | totalFlushes=10 | totalRowsFlushed=524
+2027-01-01T22:25:40.162+05:30  INFO 10232 --- [pipeline-v2] [   scheduling-1] c.shadowshift.v2.service.V2BatchFlusher  : [V2 Flush] table=user_spend_serving | batchRows=48 | flushMs=124.76 | totalFlushes=11 | totalRowsFlushed=572
+2027-01-01T22:25:41.231+05:30  INFO 10232 --- [pipeline-v2] [   scheduling-1] c.shadowshift.v2.service.V2BatchFlusher  : [V2 Flush] table=user_spend_serving | batchRows=48 | flushMs=8.98 | totalFlushes=12 | totalRowsFlushed=620
+2027-01-01T22:25:42.395+05:30  INFO 10232 --- [pipeline-v2] [   scheduling-1] c.s.v2.consumer.V2OrderEventConsumer     : [V2 Metrics] rate=42.0 evt/s | processed=2064 | duplicates=0 | dbFlushes=12 | dbRows=620 | chaos[dropped=0, doubled=486, delayMs=0]
+2027-01-01T22:25:47.397+05:30  INFO 10232 --- [pipeline-v2] [   scheduling-1] c.s.v2.consumer.V2OrderEventConsumer     : [V2 Metrics] rate=0.0 evt/s | processed=2064 | duplicates=0 | dbFlushes=12 | dbRows=620 | chaos[dropped=0, doubled=486, delayMs=0]

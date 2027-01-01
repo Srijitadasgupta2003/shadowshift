@@ -1,0 +1,268 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.1)
+
+2027-01-01T22:25:03.447+05:30  INFO 26852 --- [event-producer] [           main] c.s.producer.EventProducerApplication    : Starting EventProducerApplication v0.1.0-SNAPSHOT using Java 24.0.1 with PID 26852 (D:\projects\shadowshift\event-producer\target\event-producer-0.1.0-SNAPSHOT.jar started by SRIJITA in D:\projects\shadowshift)
+2027-01-01T22:25:03.450+05:30  INFO 26852 --- [event-producer] [           main] c.s.producer.EventProducerApplication    : No active profile set, falling back to 1 default profile: "default"
+2027-01-01T22:25:05.469+05:30  INFO 26852 --- [event-producer] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8081 (http)
+2027-01-01T22:25:05.488+05:30  INFO 26852 --- [event-producer] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2027-01-01T22:25:05.489+05:30  INFO 26852 --- [event-producer] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.30]
+2027-01-01T22:25:05.547+05:30  INFO 26852 --- [event-producer] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 2021 ms
+2027-01-01T22:25:06.050+05:30  INFO 26852 --- [event-producer] [           main] c.s.p.s.OrderEventGeneratorService       : OrderEventGenerator started (enabled=true, rate=60 evt/s, userPool=100)
+2027-01-01T22:25:06.761+05:30  INFO 26852 --- [event-producer] [event-generator] o.a.kafka.common.config.AbstractConfig   : ProducerConfig values: 
+	acks = -1
+	batch.size = 32768
+	bootstrap.resolve.timeout.ms = 0
+	bootstrap.servers = [localhost:9092]
+	buffer.memory = 33554432
+	buffer.memory.allocation.strategy = full
+	client.dns.lookup = use_all_dns_ips
+	client.id = event-producer-producer-1
+	client.rack = 
+	compression.gzip.level = -1
+	compression.lz4.level = 9
+	compression.type = none
+	compression.zstd.level = 3
+	config.providers = []
+	connections.max.idle.ms = 540000
+	delivery.timeout.ms = 120000
+	enable.idempotence = true
+	enable.metrics.push = true
+	interceptor.classes = []
+	key.serializer = class org.apache.kafka.common.serialization.StringSerializer
+	linger.ms = 5
+	max.block.ms = 60000
+	max.in.flight.requests.per.connection = 5
+	max.request.size = 1048576
+	metadata.cluster.check.enable = true
+	metadata.max.age.ms = 300000
+	metadata.max.idle.ms = 300000
+	metadata.recovery.rebootstrap.trigger.ms = 300000
+	metadata.recovery.strategy = rebootstrap
+	metric.reporters = [org.apache.kafka.common.metrics.JmxReporter]
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partitioner.adaptive.partitioning.enable = true
+	partitioner.availability.timeout.ms = 0
+	partitioner.class = null
+	partitioner.ignore.keys = false
+	partitioner.rack.aware = false
+	receive.buffer.bytes = 32768
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.allow.unverified.audience = false
+	sasl.oauthbearer.allow.unverified.issuer = false
+	sasl.oauthbearer.assertion.algorithm = RS256
+	sasl.oauthbearer.assertion.claim.aud = null
+	sasl.oauthbearer.assertion.claim.exp.seconds = 300
+	sasl.oauthbearer.assertion.claim.iss = null
+	sasl.oauthbearer.assertion.claim.jti.include = false
+	sasl.oauthbearer.assertion.claim.nbf.seconds = 60
+	sasl.oauthbearer.assertion.claim.sub = null
+	sasl.oauthbearer.assertion.file = null
+	sasl.oauthbearer.assertion.private.key.file = null
+	sasl.oauthbearer.assertion.private.key.passphrase = null
+	sasl.oauthbearer.assertion.template.file = null
+	sasl.oauthbearer.client.credentials.client.id = null
+	sasl.oauthbearer.client.credentials.client.secret = null
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = []
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.jwt.retriever.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtRetriever
+	sasl.oauthbearer.jwt.validator.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtValidator
+	sasl.oauthbearer.scope = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = []
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	transaction.timeout.ms = 60000
+	transaction.two.phase.commit.enable = false
+	transactional.id = null
+	value.serializer = class org.apache.kafka.common.serialization.StringSerializer
+
+2027-01-01T22:25:06.822+05:30  INFO 26852 --- [event-producer] [event-generator] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+2027-01-01T22:25:06.825+05:30  INFO 26852 --- [event-producer] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2027-01-01T22:25:07.002+05:30  INFO 26852 --- [event-producer] [           main] o.a.kafka.common.config.AbstractConfig   : AdminClientConfig values: 
+	bootstrap.controllers = []
+	bootstrap.resolve.timeout.ms = 0
+	bootstrap.servers = [localhost:9092]
+	client.dns.lookup = use_all_dns_ips
+	client.id = event-producer-admin-0
+	config.providers = []
+	connections.max.idle.ms = 300000
+	default.api.timeout.ms = 60000
+	enable.metrics.push = false
+	metadata.cluster.check.enable = true
+	metadata.max.age.ms = 300000
+	metadata.recovery.rebootstrap.trigger.ms = 300000
+	metadata.recovery.strategy = rebootstrap
+	metric.reporters = [org.apache.kafka.common.metrics.JmxReporter]
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.allow.unverified.audience = false
+	sasl.oauthbearer.allow.unverified.issuer = false
+	sasl.oauthbearer.assertion.algorithm = RS256
+	sasl.oauthbearer.assertion.claim.aud = null
+	sasl.oauthbearer.assertion.claim.exp.seconds = 300
+	sasl.oauthbearer.assertion.claim.iss = null
+	sasl.oauthbearer.assertion.claim.jti.include = false
+	sasl.oauthbearer.assertion.claim.nbf.seconds = 60
+	sasl.oauthbearer.assertion.claim.sub = null
+	sasl.oauthbearer.assertion.file = null
+	sasl.oauthbearer.assertion.private.key.file = null
+	sasl.oauthbearer.assertion.private.key.passphrase = null
+	sasl.oauthbearer.assertion.template.file = null
+	sasl.oauthbearer.client.credentials.client.id = null
+	sasl.oauthbearer.client.credentials.client.secret = null
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = []
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.jwt.retriever.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtRetriever
+	sasl.oauthbearer.jwt.validator.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtValidator
+	sasl.oauthbearer.scope = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = []
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+
+2027-01-01T22:25:07.047+05:30  INFO 26852 --- [event-producer] [event-generator] o.a.k.clients.producer.KafkaProducer     : [Producer clientId=event-producer-producer-1] Instantiated an idempotent producer.
+2027-01-01T22:25:07.112+05:30  INFO 26852 --- [event-producer] [           main] o.a.k.c.utils.internals.AppInfoParser    : Kafka version: 4.4.0
+2027-01-01T22:25:07.114+05:30  INFO 26852 --- [event-producer] [           main] o.a.k.c.utils.internals.AppInfoParser    : Kafka commitId: 1156b2752aaa28ea
+2027-01-01T22:25:07.115+05:30  INFO 26852 --- [event-producer] [           main] o.a.k.c.utils.internals.AppInfoParser    : Kafka startTimeMs: 1798822507109
+2027-01-01T22:25:07.120+05:30  INFO 26852 --- [event-producer] [event-generator] o.a.k.c.utils.internals.AppInfoParser    : Kafka version: 4.4.0
+2027-01-01T22:25:07.121+05:30  INFO 26852 --- [event-producer] [event-generator] o.a.k.c.utils.internals.AppInfoParser    : Kafka commitId: 1156b2752aaa28ea
+2027-01-01T22:25:07.122+05:30  INFO 26852 --- [event-producer] [event-generator] o.a.k.c.utils.internals.AppInfoParser    : Kafka startTimeMs: 1798822507115
+2027-01-01T22:25:07.500+05:30  INFO 26852 --- [event-producer] [ucer-producer-1] org.apache.kafka.clients.Metadata        : [Producer clientId=event-producer-producer-1] Cluster ID: ShadowShiftClusterId01
+2027-01-01T22:25:07.502+05:30  INFO 26852 --- [event-producer] [ucer-producer-1] o.a.k.c.p.internals.TransactionManager   : [Producer clientId=event-producer-producer-1] ProducerId set to 7 with epoch 0
+2027-01-01T22:25:07.515+05:30  INFO 26852 --- [event-producer] [           main] o.apache.kafka.common.metrics.Metrics    : Metrics scheduler closed
+2027-01-01T22:25:07.516+05:30  INFO 26852 --- [event-producer] [           main] o.apache.kafka.common.metrics.Metrics    : Closing reporter org.apache.kafka.common.metrics.JmxReporter
+2027-01-01T22:25:07.517+05:30  INFO 26852 --- [event-producer] [           main] o.apache.kafka.common.metrics.Metrics    : Metrics reporters closed
+2027-01-01T22:25:07.518+05:30  INFO 26852 --- [event-producer] [roducer-admin-0] o.a.k.c.utils.internals.AppInfoParser    : App info kafka.admin.client for event-producer-admin-0 unregistered
+2027-01-01T22:25:07.523+05:30  INFO 26852 --- [event-producer] [roducer-admin-0] o.apache.kafka.common.metrics.Metrics    : Metrics scheduler closed
+2027-01-01T22:25:07.523+05:30  INFO 26852 --- [event-producer] [roducer-admin-0] o.apache.kafka.common.metrics.Metrics    : Closing reporter org.apache.kafka.common.metrics.JmxReporter
+2027-01-01T22:25:07.524+05:30  INFO 26852 --- [event-producer] [roducer-admin-0] o.apache.kafka.common.metrics.Metrics    : Metrics reporters closed
+2027-01-01T22:25:07.566+05:30  INFO 26852 --- [event-producer] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8081 (http) with context path '/'
+2027-01-01T22:25:07.606+05:30  INFO 26852 --- [event-producer] [           main] c.s.producer.EventProducerApplication    : Started EventProducerApplication in 4.674 seconds (process running for 5.193)
+2027-01-01T22:25:08.516+05:30  INFO 26852 --- [event-producer] [nio-8081-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2027-01-01T22:25:08.518+05:30  INFO 26852 --- [event-producer] [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2027-01-01T22:25:08.519+05:30  INFO 26852 --- [event-producer] [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2027-01-01T22:25:11.051+05:30  INFO 26852 --- [event-producer] [event-generator] c.s.p.s.OrderEventGeneratorService       : [Producer Metrics] enabled=true | target=60 evt/s | actual=54.0 evt/s | totalSent=270 | totalFailed=0
+2027-01-01T22:25:16.051+05:30  INFO 26852 --- [event-producer] [event-generator] c.s.p.s.OrderEventGeneratorService       : [Producer Metrics] enabled=true | target=60 evt/s | actual=60.0 evt/s | totalSent=570 | totalFailed=0
+2027-01-01T22:25:21.050+05:30  INFO 26852 --- [event-producer] [event-generator] c.s.p.s.OrderEventGeneratorService       : [Producer Metrics] enabled=true | target=60 evt/s | actual=60.0 evt/s | totalSent=870 | totalFailed=0
+2027-01-01T22:25:26.050+05:30  INFO 26852 --- [event-producer] [event-generator] c.s.p.s.OrderEventGeneratorService       : [Producer Metrics] enabled=true | target=60 evt/s | actual=60.0 evt/s | totalSent=1170 | totalFailed=0
+2027-01-01T22:25:31.051+05:30  INFO 26852 --- [event-producer] [event-generator] c.s.p.s.OrderEventGeneratorService       : [Producer Metrics] enabled=true | target=60 evt/s | actual=60.0 evt/s | totalSent=1470 | totalFailed=0
+2027-01-01T22:25:36.051+05:30  INFO 26852 --- [event-producer] [event-generator] c.s.p.s.OrderEventGeneratorService       : [Producer Metrics] enabled=true | target=60 evt/s | actual=60.0 evt/s | totalSent=1770 | totalFailed=0
+2027-01-01T22:25:40.914+05:30  INFO 26852 --- [event-producer] [nio-8081-exec-2] c.s.p.s.OrderEventGeneratorService       : Producer PAUSED (totalSent=2064)
+2027-01-01T22:25:41.051+05:30  INFO 26852 --- [event-producer] [event-generator] c.s.p.s.OrderEventGeneratorService       : [Producer Metrics] enabled=false | target=60 evt/s | actual=58.8 evt/s | totalSent=2064 | totalFailed=0
+2027-01-01T22:25:46.052+05:30  INFO 26852 --- [event-producer] [event-generator] c.s.p.s.OrderEventGeneratorService       : [Producer Metrics] enabled=false | target=60 evt/s | actual=0.0 evt/s | totalSent=2064 | totalFailed=0
