@@ -25,6 +25,8 @@ management:
         include: health,info
 
 shadowshift:
+  scheduling:
+    enabled: ${SCHEDULING_ENABLED:true}
   lag:
     poll-interval-ms: ${LAG_POLL_INTERVAL_MS:2000}
     caught-up-total-threshold: ${LAG_CAUGHT_UP_TOTAL_THRESHOLD:30}
@@ -36,3 +38,7 @@ shadowshift:
     max-allowed-drift: ${PARITY_MAX_ALLOWED_DRIFT:0.0000}
     settled-grace-seconds: ${PARITY_SETTLED_GRACE_SECONDS:3}
     stale-v2-threshold-seconds: ${PARITY_STALE_V2_THRESHOLD_SECONDS:4}
+  promotion:
+    min-users-compared: ${PROMOTION_MIN_USERS_COMPARED:10}
+    max-parity-age-seconds: ${PROMOTION_MAX_PARITY_AGE_SECONDS:15}
+    max-check-gap-seconds: ${PROMOTION_MAX_CHECK_GAP_SECONDS:15}
