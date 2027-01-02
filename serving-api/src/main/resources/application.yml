@@ -5,9 +5,9 @@ spring:
   application:
     name: serving-api
   datasource:
-    url: jdbc:postgresql://localhost:5432/shadowshift
-    username: shadowshift
-    password: shadowshift_password
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:shadowshift}
+    username: ${DB_USERNAME:shadowshift}
+    password: ${DB_PASSWORD:shadowshift_password}
     driver-class-name: org.postgresql.Driver
     hikari:
       pool-name: serving-api-readonly-pool
