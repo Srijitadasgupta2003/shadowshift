@@ -63,6 +63,48 @@ public class MigrationJobRepository {
               AND version = :expectedVersion
             """;
 
+    private static final String RECORD_ROLLBACK_SQL = """
+            UPDATE migration_jobs
+            SET current_stage             = :rolledBackTo,
+                status                    = :newStatus,
+                healthy_streak_seconds    = 0,
+                stage_entered_at          = :completedAt,
+                last_healthy_check_at     = NULL,
+                last_transition_reason    = :reason,
+                last_rollback_duration_ms = :recoveryDurationMs,
+                last_repaired_rows        = :repairedRows,
+                version                   = version + 1,
+                updated_at                = NOW()
+            WHERE job_id = :jobId
+              AND version = :expectedVersion
+            """;
+
+    private static final String COUNT_RUNNING_JOBS_SQL = """
+            SELECT COUNT(*) FROM migration_jobs WHERE status = 'RUNNING'
+            """;
+
+    private static final String UPDATE_DESIRED_STAGE_SQL = """
+            UPDATE migration_jobs
+            SET desired_stage          = :desiredStage,
+                last_transition_reason = :reason,
+                version                = version + 1,
+                updated_at             = NOW()
+            WHERE job_id = :jobId
+              AND version = :expectedVersion
+            """;
+
+    private static final String UPDATE_STATUS_SQL = """
+            UPDATE migration_jobs
+            SET status                 = :status,
+                healthy_streak_seconds = 0,
+                last_healthy_check_at  = NULL,
+                last_transition_reason = :reason,
+                version                = version + 1,
+                updated_at             = NOW()
+            WHERE job_id = :jobId
+              AND version = :expectedVersion
+            """;
+
     private final JdbcClient jdbcClient;
 
     public MigrationJobRepository(JdbcClient jdbcClient) {
@@ -139,6 +181,65 @@ public class MigrationJobRepository {
                 .param("newStage", newStage.name())
                 .param("newStatus", newStatus.name())
                 .param("transitionedAt", toOffsetDateTime(transitionedAt), Types.TIMESTAMP_WITH_TIMEZONE)
+                .param("reason", reason)
+                .update();
+        return updated == 1;
+    }
+
+    public boolean recordRollback(
+            String jobId,
+            long expectedVersion,
+            MigrationStage rolledBackTo,
+            Instant completedAt,
+            long recoveryDurationMs,
+            int repairedRows,
+            String reason
+    ) {
+        int updated = jdbcClient.sql(RECORD_ROLLBACK_SQL)
+                .param("jobId", jobId)
+                .param("expectedVersion", expectedVersion)
+                .param("rolledBackTo", rolledBackTo.name())
+                .param("newStatus", MigrationJobStatus.ROLLED_BACK.name())
+                .param("completedAt", toOffsetDateTime(completedAt), Types.TIMESTAMP_WITH_TIMEZONE)
+                .param("reason", reason)
+                .param("recoveryDurationMs", recoveryDurationMs)
+                .param("repairedRows", repairedRows)
+                .update();
+        return updated == 1;
+    }
+
+    public boolean hasRunningJob() {
+        Integer count = jdbcClient.sql(COUNT_RUNNING_JOBS_SQL)
+                .query(Integer.class)
+                .single();
+        return count != null && count > 0;
+    }
+
+    public boolean updateDesiredStage(
+            String jobId,
+            long expectedVersion,
+            MigrationStage newDesiredStage,
+            String reason
+    ) {
+        int updated = jdbcClient.sql(UPDATE_DESIRED_STAGE_SQL)
+                .param("jobId", jobId)
+                .param("expectedVersion", expectedVersion)
+                .param("desiredStage", newDesiredStage.name())
+                .param("reason", reason)
+                .update();
+        return updated == 1;
+    }
+
+    public boolean updateStatus(
+            String jobId,
+            long expectedVersion,
+            MigrationJobStatus newStatus,
+            String reason
+    ) {
+        int updated = jdbcClient.sql(UPDATE_STATUS_SQL)
+                .param("jobId", jobId)
+                .param("expectedVersion", expectedVersion)
+                .param("status", newStatus.name())
                 .param("reason", reason)
                 .update();
         return updated == 1;

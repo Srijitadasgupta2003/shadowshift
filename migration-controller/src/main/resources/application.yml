@@ -27,6 +27,8 @@ management:
 shadowshift:
   scheduling:
     enabled: ${SCHEDULING_ENABLED:true}
+  reconciler:
+    interval-ms: ${RECONCILER_INTERVAL_MS:2000}
   lag:
     poll-interval-ms: ${LAG_POLL_INTERVAL_MS:2000}
     caught-up-total-threshold: ${LAG_CAUGHT_UP_TOTAL_THRESHOLD:30}
@@ -42,3 +44,6 @@ shadowshift:
     min-users-compared: ${PROMOTION_MIN_USERS_COMPARED:10}
     max-parity-age-seconds: ${PROMOTION_MAX_PARITY_AGE_SECONDS:15}
     max-check-gap-seconds: ${PROMOTION_MAX_CHECK_GAP_SECONDS:15}
+  rollback:
+    in-flight-fence-ms: ${ROLLBACK_IN_FLIGHT_FENCE_MS:250}
+    clock-skew-buffer-seconds: ${ROLLBACK_CLOCK_SKEW_BUFFER_SECONDS:2}
